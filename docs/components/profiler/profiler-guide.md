@@ -25,20 +25,20 @@ flowchart TD
     Input["DGDR Spec"] --> Validate["Validate + Gate Checks"]
     Validate --> Strategy{searchStrategy?}
 
-    Strategy -->|rapid| AICCheck{"AIC supports\nmodel/hw/backend?"}
-    Strategy -->|thorough| Enumerate["Enumerate candidates\nvia AIC"]
+    Strategy -->|rapid| AICCheck{"AIC supports<br>model/hw/backend?"}
+    Strategy -->|thorough| Enumerate["Enumerate candidates<br>via AIC"]
 
-    AICCheck -->|yes| Simulate["AIC Simulation\n+ Picking"]
-    AICCheck -->|no| Naive["Naive Config\nGeneration"]
+    AICCheck -->|yes| Simulate["AIC Simulation<br>+ Picking"]
+    AICCheck -->|no| Naive["Naive Config<br>Generation"]
 
-    Enumerate --> Deploy["Deploy + Benchmark\neach candidate"]
+    Enumerate --> Deploy["Deploy + Benchmark<br>each candidate"]
     Deploy --> Pick["AIC Picking"]
 
     Simulate --> DGDGen["DGD Generation"]
     Pick --> DGDGen
     Naive --> DGDGen
 
-    DGDGen --> Interpolation["Interpolation\nCurves"]
+    DGDGen --> Interpolation["Interpolation<br>Curves"]
 
     Interpolation --> MockerCheck{mocker?}
     MockerCheck -->|yes| MockerBase["generate_mocker_config()"]
@@ -46,7 +46,7 @@ flowchart TD
     MockerBase --> PlannerCheck{planner?}
     PlannerCheck -->|yes| AddPlanner["add_planner_to_config()"]
     PlannerCheck -->|no| ProfileCheck
-    AddPlanner --> ProfileCheck{"needs profile data?\n(mocker or throughput\nplanner enabled)"}
+    AddPlanner --> ProfileCheck{"needs profile data?<br>(mocker or throughput<br>planner enabled)"}
     ProfileCheck -->|yes| AddProfile["add_profile_data_to_config()"]
     ProfileCheck -->|no| Final
     AddProfile --> Final["final_config.yaml"]

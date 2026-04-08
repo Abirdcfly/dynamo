@@ -9,8 +9,8 @@ stateDiagram-v2
     Empty --> Partial:::concrete : initialize w\ salt hash
 
     %% ── Partial: accepts tokens until full ──
-    Partial --> Partial : addTokens\n(space remains)
-    Partial --> ReadyForScheduling:::concrete : addTokens\n(space > 0)
+    Partial --> Partial : addTokens<br>(space remains)
+    Partial --> ReadyForScheduling:::concrete : addTokens<br>(space > 0)
 
     %% ── Scheduling & compute phases ──
     ReadyForScheduling --> Inflight:::concrete : scheduleCompute
